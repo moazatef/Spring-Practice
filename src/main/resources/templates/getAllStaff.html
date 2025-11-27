@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>All Staff</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 60%;
+      margin: 20px auto;
+    }
+
+    th,
+    td {
+      border: 1px solid #ccc;
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #f4f4f4;
+    }
+  </style>
+</head>
+
+<body>
+  <h2 style="text-align:center;">Staff List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Title</th>
+        <th>Salary</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Example with Thymeleaf -->
+      <tr th:each="staff : ${AllStaff}">
+        <td th:text="${staff.name}"></td>
+        <td th:text="${staff.title}"></td>
+        <td th:text="${staff.salary}"></td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+
+</html>

@@ -1,28 +1,40 @@
 package com.moza.demomoza;
-
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+
+
 
 
 @Controller
 public class StaffController {
 
-  List<Staff> allStaff = Arrays.asList(
-    new Staff("Moaz Atef", "Java Engineer", 30000),
-    new Staff("Mahmoud Salah", "Mobile Engineer", 40000),
-    new Staff("Ahmed Atef", "Busines Analyst", 80000)  
-    );
-  
+  List<Staff> AllStaff = new  ArrayList<>();
 
-    @GetMapping("/staffdetails")
+    @GetMapping("/")
     public String staffDetials(Model model) {
-      model.addAttribute("allstaff", allStaff);
-
-      return "staffdetails";
+      model.addAttribute("addNewStaff", new Staff());
+      return "addNewStaff";
     }
+
+    @PostMapping("/datasubmation")
+    public String datasubmitForm(Staff staff) {
+      AllStaff.add(staff);
+      return "redirect:/getAllStaff";
+    }
+    
+
+    @GetMapping("/getAllStaff")
+    public String getallStaff(Model model) {
+      model.addAttribute("AllStaff", AllStaff);
+        return "getAllStaff";
+    }
+    
+    
+
     
 }
